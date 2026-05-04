@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-review-agent"
+version = "1.0.0"
+description = "Multi-agent code review system powered by AI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "CodeReviewAgent Contributors" }]
+keywords = ["code-review", "ai", "multi-agent", "static-analysis", "fastapi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "fastapi==0.104.1",
+    "uvicorn[standard]==0.24.0",
+    "pydantic==2.5.0",
+    "python-multipart==0.0.6",
+    "httpx==0.25.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/YOUR_USERNAME/code-review-agent"
+Issues = "https://github.com/YOUR_USERNAME/code-review-agent/issues"
+
+[tool.setuptools]
+py-modules = ["main", "orchestrator"]
+
+[tool.setuptools.packages.find]
+include = ["agents*", "analyzers*"]

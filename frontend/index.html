@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeReviewAgent - Multi-Agent Code Review</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 CodeReviewAgent</h1>
+            <p class="subtitle">Multi-Agent AI Code Review System</p>
+            <div class="badges">
+                <span class="badge">⚡ 4 Specialized Agents</span>
+                <span class="badge">🔒 Security Audit</span>
+                <span class="badge">📊 Quality Metrics</span>
+                <span class="badge">⚙️ Performance Analysis</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Paste Your Code</h2>
+                <textarea
+                    id="code-input"
+                    placeholder="# Paste your Python code here...&#10;def example():&#10;    pass"
+                ></textarea>
+                <div class="controls">
+                    <button id="analyze-btn" onclick="analyzeCode()">
+                        🚀 Analyze Code
+                    </button>
+                    <button class="secondary" onclick="loadSample()">
+                        📝 Load Sample
+                    </button>
+                    <button class="secondary" onclick="clearCode()">
+                        🗑️ Clear
+                    </button>
+                </div>
+            </section>
+
+            <section id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Running 4 agents in parallel...</p>
+            </section>
+
+            <section id="results" class="hidden">
+                <div class="summary-card">
+                    <h2>Analysis Summary</h2>
+                    <p id="summary-text"></p>
+                    <div class="metrics-grid" id="metrics-grid"></div>
+                </div>
+
+                <div class="agents-grid" id="agents-grid"></div>
+            </section>
+
+            <section id="error" class="hidden error-card">
+                <h3>❌ Error</h3>
+                <p id="error-text"></p>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built for <strong>Xiaomi MiMo 100T Token Grant</strong> | Powered by Multi-Agent AI</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
